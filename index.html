@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебная практика: проекты на Arduino</title>
+<meta name="claude:search" content="Небольшой сайт для защиты отчёта по учебной практике: методика выполнения и четыре проекта на Arduino с описаниями, схемами и фото макетов.">
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--ink:#14282c;--mut:#566b70;--acc:#00797f;--line:#d5e0e1}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a1c;--card:#172528;--ink:#e6f0f1;--mut:#9db2b6;--acc:#4cc7cd;--line:#2a3d41}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main,header div{max-width:880px;margin:0 auto;padding:0 18px}
+header{padding:44px 0 24px;border-bottom:3px solid var(--acc)}
+h1{margin:4px 0 8px;font-size:clamp(26px,5vw,38px);line-height:1.2}
+h2{margin:40px 0 14px;font-size:24px}
+h3{margin:0 0 6px;font-size:20px}
+.mut,figcaption{color:var(--mut);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+a{color:var(--acc)}
+nav a{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;text-decoration:none}
+article,.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.num{color:var(--acc)}
+ol{margin:0;padding-left:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:6px;padding:1px 9px;font-size:13px}
+.figs{display:flex;flex-wrap:wrap;gap:12px}
+figure{margin:0;flex:1 1 260px;min-width:0}
+figure img{width:100%;height:240px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.video{margin-top:12px;border:2px dashed var(--line);border-radius:8px;padding:22px;text-align:center;color:var(--mut)}
+video{display:block;width:100%;max-height:480px;margin-top:12px;background:#000;border-radius:8px}
+dialog{border:0;padding:0;background:#fff;max-width:95vw;max-height:95vh}
+dialog img{display:block;max-width:95vw;max-height:95vh}
+footer{text-align:center;padding:26px}
+</style></head><body>
+<header><div>
+<p class="mut">Колледж университета «Туран» · Программирование микроконтроллеров</p>
+<h1>Учебная практика: проекты на Arduino</h1>
+<p class="mut">Выполнил: Новиков Б., группа RPO 253 · Преподаватель: Исмаилова Р.С.</p>
+<nav><a href="#method">Методика</a><a href="#p1">2.1</a><a href="#p2">2.2</a><a href="#p3">2.3</a><a href="#p4">2.4</a></nav>
+</div></header>
+<main>
+<h2 id="method">Методика выполнения</h2>
+<div class="box"><ol>
+<li><b>Задача.</b> Определить, что должно делать устройство и как оно реагирует на действия пользователя.</li>
+<li><b>Компоненты.</b> Подобрать плату, датчики, индикаторы и резисторы.</li>
+<li><b>Моделирование.</b> Собрать схему в Tinkercad и проверить соединения.</li>
+<li><b>Монтаж.</b> Перенести схему на макетную плату.</li>
+<li><b>Программирование.</b> Написать скетч в Arduino IDE и загрузить на плату.</li>
+<li><b>Проверка.</b> Испытать все режимы, найти и исправить ошибки.</li>
+</ol></div>
+<h2>Практические работы</h2>
+<article id="p1">
+<h3><span class="num">2.1</span> Яркость светодиода кнопками</h3>
+<p>Две кнопки плавно увеличивают и уменьшают яркость светодиода с помощью ШИМ. Когда кнопки отпущены, яркость сохраняется.</p>
+<ul class="chips"><li>Arduino Uno</li><li>Светодиод</li><li>2 кнопки</li><li>Резисторы</li></ul>
+<div class="figs"><figure><a href="img/t1.jpg" data-zoom><img src="img/t1.jpg" alt="Схема в Tinkercad" loading="lazy"></a><figcaption>Схема в Tinkercad</figcaption></figure><figure><a href="img/f1.jpg" data-zoom><img src="img/f1.jpg" alt="Собранный макет" loading="lazy"></a><figcaption>Собранный макет</figcaption></figure></div>
+<video controls playsinline preload="metadata" src="video/video1.mp4" aria-label="Видео проекта 2.1"></video>
+</article>
+<article id="p2">
+<h3><span class="num">2.2</span> Парковочный радар, датчик HC-SR04</h3>
+<p>Измеряет расстояние до препятствия и показывает его на LCD. Чем ближе объект, тем тревожнее цвет светодиода и чаще звук, ближе 10 см появляется STOP.</p>
+<ul class="chips"><li>Arduino Uno</li><li>HC-SR04 (4 вывода)</li><li>LCD 16×2 I2C</li><li>RGB-светодиод</li><li>Зуммер</li><li>Кнопка см / дюймы</li></ul>
+<div class="figs"><figure><a href="img/t2.jpg" data-zoom><img src="img/t2.jpg" alt="Схема в Tinkercad" loading="lazy"></a><figcaption>Схема в Tinkercad</figcaption></figure><figure><a href="img/f2.jpg" data-zoom><img src="img/f2.jpg" alt="Собранный макет" loading="lazy"></a><figcaption>Собранный макет</figcaption></figure></div>
+<video controls playsinline preload="metadata" src="video/video2.mp4" aria-label="Видео проекта 2.2"></video>
+</article>
+<article id="p3">
+<h3><span class="num">2.3</span> Парковочный радар, датчик 3-pin</h3>
+<p>Работает так же, как проект 2.2, но у датчика один сигнальный провод: вывод Arduino сначала отправляет импульс, затем принимает эхо.</p>
+<ul class="chips"><li>Arduino Uno</li><li>Датчик 3-pin (SIG)</li><li>LCD 16×2 I2C</li><li>RGB-светодиод</li><li>Зуммер</li><li>Кнопка см / дюймы</li></ul>
+<div class="figs"><figure><a href="img/t3.jpg" data-zoom><img src="img/t3.jpg" alt="Схема в Tinkercad" loading="lazy"></a><figcaption>Схема в Tinkercad</figcaption></figure><figure><a href="img/f3.jpg" data-zoom><img src="img/f3.jpg" alt="Собранный макет" loading="lazy"></a><figcaption>Собранный макет</figcaption></figure></div>
+<video controls playsinline preload="metadata" src="video/video3.mp4" aria-label="Видео проекта 2.3"></video>
+</article>
+<article id="p4">
+<h3><span class="num">2.4</span> Игра «Бинарная схватка»</h3>
+<p>Четыре светодиода показывают двоичное число от 1 до 15. Игрок вводит его в десятичном виде на клавиатуре и по звуку узнаёт, верен ли ответ.</p>
+<ul class="chips"><li>Arduino Uno</li><li>Регистр 74HC595</li><li>4 светодиода</li><li>Клавиатура 4×4</li><li>LCD 16×2</li><li>Зуммер</li></ul>
+<div class="figs"><figure><a href="img/t4.jpg" data-zoom><img src="img/t4.jpg" alt="Схема в Tinkercad" loading="lazy"></a><figcaption>Схема в Tinkercad</figcaption></figure><figure><a href="img/f4.jpg" data-zoom><img src="img/f4.jpg" alt="Собранный макет" loading="lazy"></a><figcaption>Собранный макет</figcaption></figure></div>
+<video controls playsinline preload="metadata" src="video/video4.mp4" aria-label="Видео проекта 2.4"></video>
+</article>
+</main>
+<footer class="mut">Алматы</footer>
+<dialog id="z"><img alt=""></dialog>
+<script>
+const d=document.getElementById('z');
+document.querySelectorAll('[data-zoom]').forEach(a=>a.onclick=e=>{e.preventDefault();d.firstChild.src=a.getAttribute('href');d.firstChild.alt=a.firstChild.alt;d.showModal()});
+d.onclick=()=>d.close();
+</script></body></html>
